@@ -1,0 +1,36 @@
+<div class="chooseEngine-page">
+  <h1>Choose the engine</h1>
+  <div *ngIf="items.length === 0">
+    <h1>Error while connecting to database or no engines for this car model</h1>
+  </div>
+  <table *ngIf="items.length > 0" class="reactTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Code</th>
+        <th>Fuel</th>
+        <th>Years Of Production</th>
+        <th>Capacity</th>
+        <th>Power[kW]</th>
+        <th>Power[km]</th>
+        <th>Torque[Nm]</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.name }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.fuel }}</td>
+        <td>{{ item.yearsOfProduction }}</td>
+        <td>{{ item.capacity }}</td>
+        <td>{{ item.power }}</td>
+        <td>{{ item.power * 1.36 | number:'1.0-0' }}</td>
+        <td>{{ item.torque }}</td>
+        <td>
+          <button class="buttonEngine" (click)="selectEngine(item.idEngine)">SELECT</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

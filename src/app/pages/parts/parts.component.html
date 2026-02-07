@@ -1,0 +1,15 @@
+<div *ngIf="!renderParts" class="partType-page">
+  <h1>Select part category</h1>
+  <app-part-type-list 
+    (partTypeSelect)="handlePartTypeSelect($event)" 
+    [chosenPartType]="chosenPartType">
+  </app-part-type-list>
+</div>
+
+<div *ngIf="renderParts" class="partsPage">
+  <app-select-parts 
+    [chosenModel]="modelId" 
+    [chosenEngine]="idEngine" 
+    [chosenPartType]="chosenPartType">
+  </app-select-parts>
+</div>

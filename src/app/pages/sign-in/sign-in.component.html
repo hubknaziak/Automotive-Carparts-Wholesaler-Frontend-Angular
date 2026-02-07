@@ -1,0 +1,50 @@
+<div class="sign-in">
+  <div class="form-sign-in">
+    <h1>Sign In</h1>
+    <form (ngSubmit)="handleSubmit($event)" novalidate>
+      <div class="loginSignIn">
+        <label for="login" class="label">Login:</label>
+        <input
+          id="login"
+          type="text"
+          class="loginInput"
+          placeholder="Login"
+          name="login"
+          [(ngModel)]="login"
+          (input)="handleChange($event, 'login')"
+          novalidate
+        />
+        <span *ngIf="formErrors.login.length > 0" class="errorMessage">{{ formErrors.login }}</span>
+      </div>
+      <div class="passwordSignIn">
+        <label for="password" class="label">Password:</label>
+        <input
+          id="password"
+          type="password"
+          class="passwordInput"
+          placeholder="Password"
+          name="password"
+          [(ngModel)]="password"
+          (input)="handleChange($event, 'password')"
+          novalidate
+        />
+        <span *ngIf="formErrors.password.length > 0" class="errorMessage">{{ formErrors.password }}</span>
+      </div>
+      <div class="signIn">
+        <button type="submit" (click)="postData()">Sign In</button>
+        <small class="signInAlert" [hidden]="messageEnable">Incorrect email or password</small>
+        <hr class="line1">
+      </div>
+      <div class="signUp">
+        <small>You don't have an account? </small>
+        <a routerLink="/signUp">
+          <button type="button" class="signUpButton">Sign Up</button>
+        </a>
+      </div>
+
+      <div *ngIf="renderAlert" class="alert">
+        <span class="red-star">FIELDS ARE NOT CORRECTLY FIELD!</span>
+      </div>
+    </form>
+  </div>
+</div>

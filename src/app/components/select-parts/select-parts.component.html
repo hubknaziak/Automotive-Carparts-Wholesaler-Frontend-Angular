@@ -1,0 +1,21 @@
+<div class="selectParts-page">
+  <div *ngFor="let item of items" class="selectParts-form">
+    <div>
+      <span id="name" class="name">Part Name: {{ item.name }}</span>
+    </div>
+    <div class="numbers">
+      <div *ngFor="let specimenPart of item.specimenParts">
+        <div class="quantity">In Stock: {{ specimenPart.quantity }}</div>
+        <div class="price">Gross price: {{ specimenPart.grossPrice }}</div>
+      </div>
+    </div>
+    <div class="selectQuantity">
+      <label class="label" for="quantity">Quantity:</label>
+      <input type="number" name="quantity" min="0" [(ngModel)]="quantity" (input)="handleChange($event)">
+    </div>
+    <div class="buttons">
+      <button class="detailButton" (click)="navigateToDetails(item.specimenParts)">DETAILS</button>
+      <button class="addToBasketButton" (click)="addToBasket(item.specimenParts[0].idSpecimenPart)">ADD TO BASKET</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+.partDetails-page {
+  padding: 20px;
+}
+
+.partDetails {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.textDetail, .priceDetail {
+  margin: 15px 0;
+}
+
+.label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.quantity-input {
+  margin: 0 10px;
+  padding: 5px;
+}
+
+.button {
+  background-color: #519e8a;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.informations-textarea {
+  margin-top: 10px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}

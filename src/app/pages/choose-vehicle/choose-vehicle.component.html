@@ -1,0 +1,40 @@
+<div class="chooseVehicle-page">
+  <h1>Select the mark of vehicle:</h1>
+  <div class="chooseVehicle">
+    <div class="selectBar">
+      <label class="selectLabel" for="make">Make of Vehicle:</label>
+      <app-select-vehicle 
+        id="make" 
+        type="make" 
+        (carMakeChange)="handleCarMakeChange($event)" 
+        [chosenMake]="chosenMake">
+      </app-select-vehicle>
+    </div>
+    
+    <div *ngIf="renderModel" class="selectBar">
+      <label class="selectLabel" for="model">Model of Vehicle:</label>
+      <app-select-vehicle 
+        id="model" 
+        type="model" 
+        [makeId]="chosenMake" 
+        (carModelChange)="handleCarModelChange($event)" 
+        [chosenModel]="chosenModel">
+      </app-select-vehicle>
+    </div>
+    
+    <div *ngIf="renderGeneration" class="selectBar">
+      <label class="selectLabel" for="generation">Generation of Vehicle:</label>
+      <app-select-vehicle 
+        id="generation" 
+        type="generation" 
+        [modelId]="chosenModel" 
+        (generationChange)="handleGenerationChange($event)" 
+        [chosenGeneration]="chosenGeneration">
+      </app-select-vehicle>
+    </div>
+    
+    <a *ngIf="renderButton" routerLink="/chooseEngine/{{chosenModel}}/{{chosenGeneration}}">
+      <button class="selectButton" type="submit">Submit</button>
+    </a>
+  </div>
+</div>

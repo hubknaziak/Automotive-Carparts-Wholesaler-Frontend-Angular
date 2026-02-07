@@ -1,0 +1,22 @@
+<div>
+  <h1>Manage Shipment</h1>
+  <p>Shipment management implementation needed</p>
+  <table *ngIf="items.length > 0">
+    <thead>
+      <tr>
+        <th>Payment ID</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.idPayment }}</td>
+        <td>{{ item.status }}</td>
+        <td>
+          <button (click)="confirmOrder(item.idPayment)">Confirm Order</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,48 @@
+.basket-page {
+  padding: 20px;
+}
+
+.basket {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+.section1 {
+  margin: 10px 0;
+}
+
+.label {
+  margin-right: 10px;
+}
+
+.removeButton-button, .confirmButton, .cancelButton {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.removeButton-button {
+  background-color: #dc3545;
+  color: white;
+}
+
+.confirmButton {
+  background-color: #28a745;
+  color: white;
+}
+
+.cancelButton {
+  background-color: #ffc107;
+  color: black;
+}
+
+.payment {
+  margin-top: 20px;
+  padding: 20px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+}

@@ -1,0 +1,30 @@
+<nav>
+  <a routerLink="/" style="color: white; text-decoration: none;">
+    <h3 class="navItem">Automotive Carparts <br> Wholesaler</h3>
+  </a>
+  <ul class="nav-links">
+    <a routerLink="/chooseVehicle" style="color: white; text-decoration: none;">
+      <li class="navItem">Choose a Vehicle</li>
+    </a>
+    
+    <li class="navItem" (click)="toggleFindParts()">Find Parts</li>
+    <input *ngIf="showFindParts" class="findParts-input" 
+           (keyup)="findParts($event)" 
+           name="findParts" 
+           type="text" 
+           placeholder="Type and hit enter" />
+
+    <li *ngIf="changeSignButton" class="navItem" (click)="logout()">SignOut</li>
+    <a *ngIf="!changeSignButton" routerLink="/signIn" style="color: white; text-decoration: none;">
+      <li class="navItem">Sign In</li>
+    </a>
+
+    <a *ngIf="showBasket()" routerLink="/basket" style="color: white; text-decoration: none;">
+      <li class="navItem">Basket</li>
+    </a>
+
+    <a *ngIf="showSettings()" routerLink="/settings" style="color: white; text-decoration: none;">
+      <li class="navItem">Settings</li>
+    </a>
+  </ul>
+</nav>

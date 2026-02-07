@@ -1,0 +1,10 @@
+<select 
+  [name]="type" 
+  [id]="type"
+  (change)="handleChange($event)"
+  class="select-input">
+  <option value="">{{ placeholder }}</option>
+  <option *ngFor="let option of options" [value]="option.value">
+    {{ option.label }}
+  </option>
+</select>

@@ -1,0 +1,44 @@
+.selectParts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.selectParts-form {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.name {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.quantity, .price {
+  margin: 5px 0;
+}
+
+.selectQuantity {
+  margin: 10px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.detailButton, .addToBasketButton {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #519e8a;
+  color: white;
+}
+
+.detailButton:hover, .addToBasketButton:hover {
+  background-color: #3d7a6b;
+}

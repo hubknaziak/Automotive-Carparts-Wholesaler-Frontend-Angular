@@ -1,0 +1,35 @@
+<div class="adminPage">
+  <h1>ADMIN OPTIONS</h1>
+  <div class="adminOption">
+    <a routerLink="/newPartForm">
+      <button class="adminButton">ADD NEW PARTS</button>
+    </a>
+  </div>
+  <div class="adminOption">
+    <a routerLink="/modifyPartForm">
+      <button class="adminButton">MODIFY PARTS DATA</button>
+    </a>
+  </div>
+  <div class="adminOption">
+    <a routerLink="/manageDiscountCodes">
+      <button class="adminButton">MANAGE DISCOUNT CODES</button>
+    </a>
+  </div>
+  <div class="adminOption">
+    <button class="adminButton" (click)="toggleModifyAccountInput()">MODIFY USER ACCOUNTS</button>
+    <div *ngIf="showModifyAccountInput">
+      <input
+        type="text"
+        class="modifyAccount-input"
+        placeholder="Type email and hit enter"
+        name="findEmail"
+        (keyup)="handleKeyUp($event)"
+      />
+    </div>
+  </div>
+  <div class="adminOption">
+    <a routerLink="/manageShipment">
+      <button class="adminButton">MANAGE SHIPMENT</button>
+    </a>
+  </div>
+</div>

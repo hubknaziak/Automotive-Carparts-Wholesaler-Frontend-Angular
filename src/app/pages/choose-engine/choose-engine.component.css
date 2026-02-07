@@ -1,0 +1,23 @@
+.reactTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reactTable th, .reactTable td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.reactTable th {
+  background-color: #f2f2f2;
+}
+
+.buttonEngine {
+  background-color: #519e8a;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}

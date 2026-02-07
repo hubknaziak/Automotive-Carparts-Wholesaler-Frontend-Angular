@@ -1,0 +1,174 @@
+<div class="company-form">
+  <div class="form-company">
+    <h1>Sign Up</h1>
+    <form (ngSubmit)="handleSubmit($event)" novalidate>
+      <div class="companyName">
+        <label for="companyName" class="companyName-label">Company Name<span class="red-star">*</span></label>
+        <input
+          id="companyName"
+          type="text"
+          class="companyName-input"
+          placeholder="Company Name"
+          name="companyName"
+          [(ngModel)]="companyName"
+          (input)="handleChange($event, 'companyName')"
+          novalidate
+        />
+        <span *ngIf="formErrors.companyName.length > 0" class="errorMessage">{{ formErrors.companyName }}</span>
+      </div>
+      <div class="NIP">
+        <label for="NIP" class="NIP-label">NIP<span class="red-star">*</span></label>
+        <input
+          type="text"
+          class="NIP-input"
+          placeholder="NIP"
+          name="NIP"
+          [(ngModel)]="NIP"
+          (input)="handleChange($event, 'NIP')"
+          novalidate
+        />
+        <span *ngIf="formErrors.NIP.length > 0" class="errorMessage">{{ formErrors.NIP }}</span>
+      </div>
+      <div class="email-company">
+        <label for="email-company" class="new-email-company-label">Email<span class="red-star">*</span></label>
+        <input
+          id="email-company"
+          type="text"
+          class="email-input"
+          placeholder="Email"
+          name="email"
+          [(ngModel)]="email"
+          (input)="handleChange($event, 'email')"
+          novalidate
+        />
+        <span *ngIf="formErrors.email.length > 0" class="errorMessage">{{ formErrors.email }}</span>
+      </div>
+      <div class="phoneNumber">
+        <label for="phoneNumber" class="phoneNumber-label">Phone Number<span class="red-star">*</span></label>
+        <input
+          id="phoneNumber"
+          type="text"
+          class="phoneNumber-input"
+          placeholder="Phone Number"
+          name="phoneNumber"
+          [(ngModel)]="phoneNumber"
+          (input)="handleChange($event, 'phoneNumber')"
+          novalidate
+        />
+        <span *ngIf="formErrors.phoneNumber.length > 0" class="errorMessage">{{ formErrors.phoneNumber }}</span>
+      </div>
+      <div class="street">
+        <label for="street" class="street-label">Street<span class="red-star">*</span></label>
+        <input
+          id="street"
+          type="text"
+          class="street-input"
+          placeholder="Street"
+          name="street"
+          [(ngModel)]="street"
+          (input)="handleChange($event, 'street')"
+          novalidate
+        />
+        <span *ngIf="formErrors.street.length > 0" class="errorMessage">{{ formErrors.street }}</span>
+      </div>
+      <div class="houseNumber">
+        <label for="houseNumber" class="houseNumber-label">House number<span class="red-star">*</span></label>
+        <input
+          id="houseNumber"
+          type="text"
+          class="houseNumber-input"
+          placeholder="House Number"
+          name="houseNumber"
+          [(ngModel)]="houseNumber"
+          (input)="handleChange($event, 'houseNumber')"
+          novalidate
+        />
+        <span *ngIf="formErrors.houseNumber.length > 0" class="errorMessage">{{ formErrors.houseNumber }}</span>
+        <label for="apartmentNumber" class="apartmentNumber-label">Apartment number</label>
+        <input
+          id="apartmentNumber"
+          type="text"
+          class="apartmentNumber-input"
+          placeholder="Apartment Number"
+          name="apartmentNumber"
+          [(ngModel)]="apartmentNumber"
+          (input)="handleChange($event, 'apartmentNumber')"
+          novalidate
+        />
+      </div>
+      <div class="postcode">
+        <label for="postcode" class="postcode-label">Postcode<span class="red-star">*</span></label>
+        <input
+          id="postcode"
+          type="text"
+          class="postcode-input"
+          placeholder="Postcode"
+          name="postcode"
+          [(ngModel)]="postcode"
+          (input)="handleChange($event, 'postcode')"
+          novalidate
+        />
+        <span *ngIf="formErrors.postcode.length > 0" class="errorMessage">{{ formErrors.postcode }}</span>
+        <label for="city" class="city-label">City<span class="red-star">*</span></label>
+        <input
+          id="city"
+          type="text"
+          class="city-input"
+          placeholder="City"
+          name="city"
+          [(ngModel)]="city"
+          (input)="handleChange($event, 'city')"
+          novalidate
+        />
+        <span *ngIf="formErrors.city.length > 0" class="errorMessage">{{ formErrors.city }}</span>
+        <label for="country" class="country-label">Country<span class="red-star">*</span></label>
+        <input
+          id="country"
+          type="text"
+          class="country-input"
+          placeholder="Country"
+          name="country"
+          [(ngModel)]="country"
+          (input)="handleChange($event, 'country')"
+          novalidate
+        />
+        <span *ngIf="formErrors.country.length > 0" class="errorMessage">{{ formErrors.country }}</span>
+      </div>
+      <div class="password">
+        <label for="password" class="password-label">Password<span class="red-star">*</span></label>
+        <input
+          id="password"
+          type="password"
+          class="password-input"
+          placeholder="Password"
+          name="password"
+          [(ngModel)]="password"
+          (input)="handleChange($event, 'password')"
+          novalidate
+        />
+        <span *ngIf="formErrors.password.length > 0" class="errorMessage">{{ formErrors.password }}</span>
+        <label for="repeatPassword" class="repeatPassword-label">Repeat password<span class="red-star">*</span></label>
+        <input
+          id="repeatPassword"
+          type="password"
+          class="repeatPassword-input"
+          placeholder="Repeat Password"
+          name="repeatPassword"
+          [(ngModel)]="repeatPassword"
+          (input)="handleChange($event, 'repeatPassword')"
+          novalidate
+        />
+        <span *ngIf="formErrors.repeatPassword.length > 0" class="errorMessage">{{ formErrors.repeatPassword }}</span>
+      </div>
+      <div class="signUp-company">
+        <button type="submit" (click)="postData()">Sign Up</button>
+      </div>
+      <div *ngIf="renderAlert" class="alert">
+        <span class="red-star">FIELDS ARE NOT CORRECTLY FIELD!</span>
+      </div>
+      <div *ngIf="renderConfirm" class="alert">
+        <span class="green-star">Account created. Now you can sign in.</span>
+      </div>
+    </form>
+  </div>
+</div>

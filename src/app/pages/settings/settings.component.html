@@ -1,0 +1,15 @@
+<div *ngIf="!isLoaded">
+  <h1>Loading...</h1>
+</div>
+
+<div *ngIf="isLoaded && typeOfAccount === 'company'">
+  <app-modify-company-account-form></app-modify-company-account-form>
+</div>
+
+<div *ngIf="isLoaded && typeOfAccount === 'individual'">
+  <app-modify-individual-account-form></app-modify-individual-account-form>
+</div>
+
+<div *ngIf="isLoaded && typeOfAccount !== 'company' && typeOfAccount !== 'individual'">
+  <h1>Something went wrong...</h1>
+</div>

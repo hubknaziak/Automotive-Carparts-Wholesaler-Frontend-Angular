@@ -1,0 +1,10 @@
+<div class="partType-list">
+  <ul class="partType-items">
+    <li 
+      *ngFor="let item of items" 
+      class="partType-item" 
+      (click)="selectPartType(item.idPartType)">
+      {{ item.name }}
+    </li>
+  </ul>
+</div>

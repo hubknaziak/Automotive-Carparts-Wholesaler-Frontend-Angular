@@ -1,0 +1,18 @@
+<div class="signUp-page">
+  <div class="signUp-elements">
+    <h1>Select the type of user:</h1>
+    <div class="chooseForm">
+      <input type="radio" id="individualRadio" value="individual" [checked]="isChecked"
+       (click)="onFormTypeChange('individual')">
+      <label for="individualRadio">Individual</label>
+    </div>
+    <div class="chooseForm">
+      <input type="radio" id="companyRadio" value="company"
+      (click)="onFormTypeChange('company')">
+      <label for="company">Company(trader, workshop)</label>
+    </div>
+
+    <app-individual-form *ngIf="chosenForm === 'individual'"></app-individual-form>
+    <app-company-form *ngIf="chosenForm === 'company'"></app-company-form>
+  </div>
+</div>

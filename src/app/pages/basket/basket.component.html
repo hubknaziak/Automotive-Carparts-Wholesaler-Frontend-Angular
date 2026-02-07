@@ -1,0 +1,56 @@
+<div *ngIf="!isLoaded">
+  <h1>Loading...</h1>
+</div>
+
+<div *ngIf="isLoaded && item" class="basket-page">
+  <h1>Basket</h1>
+  <div *ngFor="let detailPayment of item.detailPayments" class="basket">
+    <div class="section1">
+      <label class="label">Name: {{ detailPayment.specimenPart.name }} </label>
+    </div>
+    <div class="section1">
+      <label class="label">OE Code: {{ detailPayment.specimenPart.oe }}</label>
+    </div>
+    <div class="section1">
+      <label class="label">Producer: {{ detailPayment.specimenPart.producer }}</label>
+    </div>
+    <div class="section1">
+      <label class="label">Producer code: {{ detailPayment.specimenPart.producerCode }}</label>
+    </div>
+    <div class="section1">
+      <label class="label">Cost (x1): {{ detailPayment.cost }}</label>
+      <label class="label">Quantity: {{ detailPayment.quantity }}</label>
+    </div>
+    <div class="section1">
+      <div class="removeButton">
+        <button class="removeButton-button" (click)="removeDetailPayment(detailPayment.idDetailPayment)">REMOVE</button>
+      </div>
+    </div>
+  </div>
+  <div class="payment">
+    <div class="section1">
+      <label class="label">Total cost: {{ item.totalCost }}</label>
+    </div>
+    <div class="section1">
+      <label class="label" for="paymentMethod">Payment Method: </label>
+      <select name="paymentMethod" id="paymentMethod" [(ngModel)]="paymentMethod" (change)="handlePaymentMethodChange($event)">
+        <option value="cash">cash(upon receipt)</option>
+        <option value="transfer">transfer</option>
+      </select>
+    </div>
+    <div class="section1">
+      <label class="label">Payment Status: {{ paymentStatus }}</label>
+    </div>
+    <div class="section1">
+      <label class="label" for="discount">Enter discount code: </label>
+      <input type="text" id="discount" placeholder="TYPE AND HIT ENTER" (keyup)="handleKeyUp($event)">
+    </div>
+    <div class="section1">
+      <label class="label">Order status: {{ item.status }}</label>
+    </div>
+    <div class="section1">
+      <button class="confirmButton" (click)="confirmPayment()">Confirm</button>
+      <button class="cancelButton" (click)="cancelPayment()">Cancel</button>
+    </div>
+  </div>
+</div>

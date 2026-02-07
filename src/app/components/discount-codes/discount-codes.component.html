@@ -1,0 +1,31 @@
+<div class="discountCodes-page">
+  <div class="discountCodes-form">
+    <h1>Manage discounts</h1>
+    <div class="discountCode">
+      <label for="discountCode" class="discountCode-label">Discount Code</label>
+      <input
+        id="discountCode"
+        type="text"
+        name="discountCode"
+        [(ngModel)]="discountCode"
+        (input)="handleChange($event, 'code')"
+        placeholder="Discount Code"
+      />
+    </div>
+    <div class="discountValue">
+      <label for="discountValue" class="discountValue-label">Discount Value</label>
+      <input
+        id="discountValue"
+        type="text"
+        name="discountValue"
+        [(ngModel)]="discountValue"
+        (input)="handleChange($event, 'value')"
+        placeholder="Discount Value"
+      />
+    </div>
+    <div class="buttons">
+      <button (click)="postCode()">Add Code</button>
+      <button (click)="deleteCode()">Delete Code</button>
+    </div>
+  </div>
+</div>

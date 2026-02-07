@@ -1,0 +1,50 @@
+<div class="partDetails-page">
+  <div *ngFor="let specimenPart of specimenParts" class="partDetails">
+    <div class="textDetail">
+      <div class="partName">
+        <label class="label" for="partName">Part Name:</label>
+        <span class="partName-span" id="partName">{{ specimenPart.name }}</span>
+      </div>
+      <div class="oeCode">
+        <label class="label" for="oeCode">OE Code:</label>
+        <span class="oeCode-span" id="oeCode">{{ specimenPart.oe }}</span>
+      </div>
+      <div class="producer">
+        <label class="label" for="producer">Producer: </label>
+        <span class="producer-span" id="producer">{{ specimenPart.producer }}</span>
+      </div>
+      <div class="producerCode">
+        <label class="label" for="producerCode">Producer code:</label>
+        <span class="producerCode-span" id="producerCode">{{ specimenPart.producerCode }}</span>
+      </div>
+    </div>
+
+    <div class="priceDetail">
+      <div class="netPrice">
+        <label class="label" for="netPrice">Net price: </label>
+        <span class="netPrice-span" id="netPrice">{{ specimenPart.netPrice }} PLN</span>
+      </div>
+      <div class="grossPrice">
+        <label class="label" for="grossPrice">Gross price: </label>
+        <span class="grossPrice-span" id="grossPrice">{{ specimenPart.grossPrice }} PLN</span>
+      </div>
+    </div>
+    <div class="quantity">
+      <label class="label" for="quantity">Quantity:</label>
+      <input class="quantity-input" type="number" name="quantity" min="0" [(ngModel)]="quantity" (input)="handleChange($event)">
+      <label class="label-inStock" for="inStock">In stock: </label>
+      <span class="inStock-span" id="inStock">{{ specimenPart.quantity }}</span>
+    </div>
+    <div class="button-div">
+      <button class="button" (click)="addToBasket()">ADD TO BASKET</button>
+    </div>
+    <div class="informations">
+      Informations about product:
+      <div class="informations-textarea">
+        <textarea id="informations-textarea" name="informations-textarea" rows="6" cols="64" readonly>
+          {{ specimenPart.informations }}
+        </textarea>
+      </div>
+    </div>
+  </div>
+</div>
